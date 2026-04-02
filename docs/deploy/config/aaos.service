@@ -1,0 +1,28 @@
+[Unit]
+Description=AAOS - Autonomous AI Operations System
+After=network.target redis-server.service
+Wants=redis-server.service
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+WorkingDirectory=/opt/aaos/aaos
+Environment="PATH=/opt/aaos/aaos/venv/bin"
+EnvironmentFile=/opt/aaos/config/aaos.env
+ExecStart=/opt/aaos/aaos/venv/bin/uvicorn aaos.main:app --host 127.0.0.1 --port 8000
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=10
+
+# 资源限制
+MemoryMax=512M
+MemoryHigh=400M
+
+# 日志
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=aaos
+
+[Install]
+WantedBy=multi-user.target

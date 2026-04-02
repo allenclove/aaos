@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip install:*)",
+      "Bash(python -m pytest tests/unit/services/test_database.py -v)",
+      "Bash(PYTHONPATH=src python -m pytest tests/unit/services/test_database.py -v)",
+      "Bash(python -c \"import aiosqlite; print\\('aiosqlite ok'\\)\")",
+      "Bash(python -c \"import sys; sys.path.insert\\(0, 'src'\\); from aaos.services.database import Database; print\\('Database ok'\\)\")",
+      "Bash(python -m pip install aiosqlite pytest-asyncio structlog pydantic-settings -q)",
+      "Bash(python -c \"import aiosqlite; print\\('ok'\\)\")",
+      "Bash(PYTHONPATH=src python -m pytest tests/unit/services/test_resource_monitor.py -v)",
+      "Bash(PYTHONPATH=src python -m pytest tests/unit/core/test_message_queue.py -v)",
+      "Bash(PYTHONPATH=src python -c \"from aaos.core.message_queue import MessageQueue; print\\('ok'\\)\")",
+      "Bash(python -m pip install redis -q)",
+      "Bash(PYTHONPATH=src python -m pytest tests/unit/agents/test_base.py -v)",
+      "Bash(PYTHONPATH=src python -m pytest tests/unit/guardian/test_core.py -v)",
+      "Bash(PYTHONPATH=src python -m pytest tests/unit/ -v --tb=short)",
+      "Bash(PYTHONPATH=src python -m pytest tests/unit/agents/test_concrete.py tests/unit/core/test_triangle_verification.py -v)",
+      "Bash(python -m pip install anthropic -q)",
+      "Bash(PYTHONPATH=src python -m pytest tests/unit/ -v)",
+      "Bash(PYTHONPATH=src python -m pytest tests/unit/brain/ -v)",
+      "Bash(PYTHONPATH=src python -m pytest tests/unit/deployment/ -v)",
+      "Bash(PYTHONPATH=src python -m pytest tests/unit/deployment/ -v --tb=short)",
+      "Bash(PYTHONPATH=src python -m pytest tests/unit/test_main.py -v)",
+      "Bash(python -m pip install httpx -q)",
+      "Bash(python -m pip install fastapi uvicorn httpx -q)",
+      "Bash(find src:*)",
+      "Bash(wc -l tests/unit/**/*.py)",
+      "Bash(find tests:*)"
+    ]
+  }
+}

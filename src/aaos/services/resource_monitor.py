@@ -109,6 +109,10 @@ class ResourceMonitor:
     async def _cleanup_disk(self) -> None:
         logger.info("cleanup_disk_started")
 
+    async def handle_warning(self) -> None:
+        """处理警告级别资源问题（公开接口）"""
+        await self._cleanup_memory()
+
     def get_memory_info(self) -> Dict:
         return get_memory_info()
 
@@ -128,14 +132,18 @@ class ResourceMonitor:
         return self.get_memory_info()["percent"] >= threshold
 
     async def get_status(self) -> Dict:
+        mem = self.get_memory_info()
+        disk = self.get_disk_info()
         return {
             "status": self._status,
             "last_check": (
                 self._last_check.isoformat() if self._last_check else None
             ),
-            "memory": self.get_memory_info(),
-            "disk": self.get_disk_info(),
-            "cpu": self.get_cpu_info(),
+            "memory_percent": mem["percent"],
+            "memory_gb": mem["used_gb"],
+            "disk_percent": disk["percent"],
+            "disk_gb": disk["used_gb"],
+            "cpu_percent": self.get_cpu_info()["percent"],
             "temperature": self.get_temperature(),
             "process_memory_mb": round(self.get_process_memory() / (1024**2), 2),
         }

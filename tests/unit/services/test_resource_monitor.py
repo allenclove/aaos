@@ -36,6 +36,7 @@ async def test_monitor_start_stop(monitor):
 @pytest.mark.asyncio
 async def test_get_status(monitor):
     status = await monitor.get_status()
-    assert "memory" in status
-    assert "disk" in status
-    assert "cpu" in status
+    assert "memory_percent" in status
+    assert "disk_percent" in status
+    assert "cpu_percent" in status
+    assert "temperature" in status

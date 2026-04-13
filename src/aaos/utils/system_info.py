@@ -2,7 +2,6 @@
 import psutil
 import platform
 from typing import Dict, Optional
-import subprocess
 
 
 def get_system_info() -> Dict:
@@ -67,21 +66,23 @@ def get_cpu_info() -> Dict:
 
 def get_temperature() -> Optional[float]:
     """获取CPU温度（树莓派）"""
+    # 优先尝试读取thermal zone文件（最快）
     try:
+        with open("/sys/class/thermal/thermal_zone0/temp", "r") as f:
+            return int(f.read()) / 1000.0
+    except Exception:
+        pass
+
+    # vcgencmd回退（仅树莓派，使用同步方式避免事件循环问题）
+    try:
+        import subprocess
         result = subprocess.run(
             ["vcgencmd", "measure_temp"],
-            capture_output=True,
-            text=True
+            capture_output=True, text=True, timeout=5
         )
         temp_str = result.stdout.strip()
         if temp_str.startswith("temp="):
             return float(temp_str[5:-2])
-    except Exception:
-        pass
-
-    try:
-        with open("/sys/class/thermal/thermal_zone0/temp", "r") as f:
-            return int(f.read()) / 1000.0
     except Exception:
         pass
 

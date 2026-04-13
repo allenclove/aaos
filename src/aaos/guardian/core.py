@@ -63,7 +63,7 @@ class Guardian:
 
     async def _handle_warning(self, status: dict) -> None:
         logger.warning("guardian_warning", status=status)
-        await self.resource_monitor._cleanup_memory()
+        await self.resource_monitor.handle_warning()
 
     async def _handle_critical(self, status: dict) -> None:
         logger.error("guardian_critical", status=status)

@@ -1,6 +1,5 @@
 # src/aaos/guardian/actions.py
 import asyncio
-import subprocess
 from typing import Optional
 import structlog
 
@@ -13,22 +12,23 @@ class GuardianActions:
 
     @staticmethod
     async def restart_service(service_name: str) -> bool:
-        """重启服务"""
+        """重启服务（异步实现）"""
         try:
-            result = subprocess.run(
-                ["systemctl", "restart", service_name],
-                capture_output=True,
-                text=True,
-                timeout=30
+            proc = await asyncio.create_subprocess_exec(
+                "systemctl", "restart", service_name,
+                stdout=asyncio.subprocess.PIPE,
+                stderr=asyncio.subprocess.PIPE,
             )
-            if result.returncode == 0:
+            stdout, stderr = await asyncio.wait_for(proc.communicate(), timeout=30)
+
+            if proc.returncode == 0:
                 logger.info("service_restarted", service=service_name)
                 return True
             else:
                 logger.error(
                     "service_restart_failed",
                     service=service_name,
-                    error=result.stderr
+                    error=stderr.decode()
                 )
                 return False
         except Exception as e:
